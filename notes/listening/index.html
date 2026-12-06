@@ -32,6 +32,14 @@
   .compare li { margin-bottom: 10px; line-height: 1.5; }
   .pay { max-width: 64ch; font-weight: 700; }
   details.more.src ul { margin: 12px 0 0; padding-left: 18px; word-break: break-all; }
+  .xinyao-top { margin: 24px 0 12px; }
+  .xinyao-top figcaption { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .xb { list-style: none; margin: 0; padding: 12px 16px; border: 1px solid var(--line); background: var(--panel); max-width: 560px; }
+  .xb li { display: grid; grid-template-columns: 6.5em 1fr 2em; align-items: center; gap: 10px; margin: 5px 0; font-size: 15px; }
+  .xb-name { text-align: right; white-space: nowrap; }
+  .xb-track { display: block; height: 14px; }
+  .xb-bar { display: block; height: 100%; border-radius: 3px; background: var(--green); }
+  .xb-n { color: var(--muted); font-size: 14px; }
   .singers { margin: 24px 0 12px; }
   .singers figcaption { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
   .sg-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin-bottom: 14px; }
@@ -184,6 +192,23 @@
         <p>Much of what I play is Singapore xinyao (新謠), the campus folk songs students wrote and sang in the 1980s. 細水長流 is one of my favourite songs. I keep a private TIDAL playlist of the original recordings. Most xinyao singers have only a few songs on TIDAL, so the list follows the old albums rather than the singers: four Ocean Butterflies (海蝶) compilations in full, plus nine more songs. That makes 53 songs, about three hours.</p>
         <p>I also keep a playlist of 90s Hong Kong and Taiwan ballads, ten songs from each singer&rsquo;s most-played tracks on TIDAL.</p>
       </div>
+
+      <figure class="xinyao-top" id="xinyao-top" aria-labelledby="xinyao-top-cap">
+        <figcaption id="xinyao-top-cap">Top 10 xinyao singers by number of songs on the playlist</figcaption>
+        <ol class="xb" aria-label="梁文福 12, 地下鐵 6, 水草三重唱 5, 巫啟賢 4, 顏黎明 3, 劉瑞政 3, 黃惠幀 3, 許南盛 3, 洪劭軒 3, 許環良 2">
+          <li><span class="xb-name">梁文福</span><span class="xb-track"><span class="xb-bar" style="width:100.0%"></span></span><span class="xb-n">12</span></li>
+          <li><span class="xb-name">地下鐵</span><span class="xb-track"><span class="xb-bar" style="width:50.0%"></span></span><span class="xb-n">6</span></li>
+          <li><span class="xb-name">水草三重唱</span><span class="xb-track"><span class="xb-bar" style="width:41.7%"></span></span><span class="xb-n">5</span></li>
+          <li><span class="xb-name">巫啟賢</span><span class="xb-track"><span class="xb-bar" style="width:33.3%"></span></span><span class="xb-n">4</span></li>
+          <li><span class="xb-name">顏黎明</span><span class="xb-track"><span class="xb-bar" style="width:25.0%"></span></span><span class="xb-n">3</span></li>
+          <li><span class="xb-name">劉瑞政</span><span class="xb-track"><span class="xb-bar" style="width:25.0%"></span></span><span class="xb-n">3</span></li>
+          <li><span class="xb-name">黃惠幀</span><span class="xb-track"><span class="xb-bar" style="width:25.0%"></span></span><span class="xb-n">3</span></li>
+          <li><span class="xb-name">許南盛</span><span class="xb-track"><span class="xb-bar" style="width:25.0%"></span></span><span class="xb-n">3</span></li>
+          <li><span class="xb-name">洪劭軒</span><span class="xb-track"><span class="xb-bar" style="width:25.0%"></span></span><span class="xb-n">3</span></li>
+          <li><span class="xb-name">許環良</span><span class="xb-track"><span class="xb-bar" style="width:16.7%"></span></span><span class="xb-n">2</span></li>
+        </ol>
+        <p class="sg-note">Each song counts for its first-listed singer. Singers with the same count are in playlist order.</p>
+      </figure>
 
       <details class="more" style="margin-top:24px">
         <summary>The 53 songs</summary>
