@@ -32,6 +32,30 @@
   .compare li { margin-bottom: 10px; line-height: 1.5; }
   .pay { max-width: 64ch; font-weight: 700; }
   details.more.src ul { margin: 12px 0 0; padding-left: 18px; word-break: break-all; }
+  .singers { margin: 24px 0 12px; }
+  .singers figcaption { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .sg-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin-bottom: 14px; }
+  .sg-bar span { display: block; height: 100%; background: var(--sg-fg); }
+  .sg-box { border: 1px solid var(--line); background: var(--panel); padding: 12px 16px; margin-bottom: 10px; }
+  .sg-box h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 10px; font-size: 16px; }
+  .sg-n { font-size: 14px; font-weight: 400; color: var(--muted); white-space: nowrap; }
+  .sg-chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .sg-chips li { font-size: 13px; line-height: 1.4; padding: 3px 8px; border-radius: 6px; background: var(--sg-bg); color: var(--sg-fg); }
+  .sg-note { font-size: 14px; color: var(--muted); margin: 8px 0 0; max-width: 64ch; }
+  .sg-tw { --sg-bg: #E1F5EE; --sg-fg: #0B6B55; }
+  .sg-hk { --sg-bg: #EEEDFE; --sg-fg: #3C3489; }
+  .sg-sm { --sg-bg: #FAECE7; --sg-fg: #8A3517; }
+  .sg-cn { --sg-bg: #F1EFE8; --sg-fg: #55544F; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sg-tw { --sg-bg: #0B3B30; --sg-fg: #9FE1CB; }
+    :root:not([data-theme="light"]) .sg-hk { --sg-bg: #2B2666; --sg-fg: #CECBF6; }
+    :root:not([data-theme="light"]) .sg-sm { --sg-bg: #5A230F; --sg-fg: #F5C4B3; }
+    :root:not([data-theme="light"]) .sg-cn { --sg-bg: #3A3A37; --sg-fg: #D3D1C7; }
+  }
+  :root[data-theme="dark"] .sg-tw { --sg-bg: #0B3B30; --sg-fg: #9FE1CB; }
+  :root[data-theme="dark"] .sg-hk { --sg-bg: #2B2666; --sg-fg: #CECBF6; }
+  :root[data-theme="dark"] .sg-sm { --sg-bg: #5A230F; --sg-fg: #F5C4B3; }
+  :root[data-theme="dark"] .sg-cn { --sg-bg: #3A3A37; --sg-fg: #D3D1C7; }
   @media (max-width: 640px) { .compare { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -172,6 +196,28 @@
           <li><strong>Others:</strong> 遺忘過去 (Eric Moo 巫啟賢), 我們這一班 (Dawn Gan 顏黎明), 讓夜輕輕落下 (潘盈), 日月落升 (地下鐵), 初涉 (黃惠幀)</li>
         </ul>
       </details>
+      <figure class="singers" id="singers" aria-labelledby="singers-cap">
+        <figcaption id="singers-cap">Who is on the 90s playlist: 77 singers, grouped by where each built their career</figcaption>
+        <div class="sg-bar" aria-hidden="true"><span class="sg-tw" style="width:54.5%"></span><span class="sg-hk" style="width:37.7%"></span><span class="sg-sm" style="width:6.5%"></span><span class="sg-cn" style="width:1.3%"></span></div>
+        <div class="sg-box">
+          <h3><span>Taiwan</span><span class="sg-n">42 singers</span></h3>
+          <ul class="sg-chips"><li class="sg-tw">Jeff Chang 張信哲</li><li class="sg-tw">Elva Hsiao 蕭亞軒</li><li class="sg-tw">CoCo Lee 李玟</li><li class="sg-tw">David Tao 陶喆</li><li class="sg-tw">Lo Ta-yu 羅大佑</li><li class="sg-tw">Tracy Huang 黃鶯鶯</li><li class="sg-tw">Wan Fang 萬芳</li><li class="sg-tw">Teresa Teng 鄧麗君</li><li class="sg-tw">Chyi Chin 齊秦</li><li class="sg-tw">Tsai Chin 蔡琴</li><li class="sg-tw">Tiger Huang 黃小琥</li><li class="sg-tw">Dave Wang 王傑</li><li class="sg-tw">Winnie Hsin 辛曉琪</li><li class="sg-tw">Chang Yu-sheng 張雨生</li><li class="sg-tw">Valen Hsu 許茹芸</li><li class="sg-tw">Phil Chang 張宇</li><li class="sg-tw">Steve Chou 周傳雄</li><li class="sg-tw">Harlem Yu 庾澄慶</li><li class="sg-tw">Richie Jen 任賢齊</li><li class="sg-tw">A-mei 張惠妹</li><li class="sg-tw">Stella Chang 張清芳</li><li class="sg-tw">Tarcy Su 蘇慧倫</li><li class="sg-tw">Chen Shu-hua 陳淑樺</li><li class="sg-tw">Zhao Chuan 趙傳</li><li class="sg-tw">Sky Wu 伍思凱</li><li class="sg-tw">Huang Pin-yuan 黃品源</li><li class="sg-tw">Terry Lin 林志炫</li><li class="sg-tw">Rene Liu 劉若英</li><li class="sg-tw">Zheng Zhihua 鄭智化</li><li class="sg-tw">Fei Yu-ching 費玉清</li><li class="sg-tw">Pan Mei-chen 潘美辰</li><li class="sg-tw">Mavis Fan 范曉萱</li><li class="sg-tw">Shino Lin 林曉培</li><li class="sg-tw">Wu Bai 伍佰 &amp; China Blue</li><li class="sg-tw">Little Tigers 小虎隊</li><li class="sg-tw">Jody Chiang 江蕙</li><li class="sg-tw">Meng Ting-wei 孟庭葦</li><li class="sg-tw">Cyndi Chao 趙詠華</li><li class="sg-tw">Su Rui 蘇芮</li><li class="sg-tw">Li Yijun 李翊君</li><li class="sg-tw">David Huang 黃大煒</li><li class="sg-tw">Ukulele 優客李林</li></ul>
+        </div>
+        <div class="sg-box">
+          <h3><span>Hong Kong</span><span class="sg-n">29 singers</span></h3>
+          <ul class="sg-chips"><li class="sg-hk">Jacky Cheung 張學友</li><li class="sg-hk">Faye Wong 王菲</li><li class="sg-hk">Linda Wong 王馨平</li><li class="sg-hk">Sandy Lam 林憶蓮</li><li class="sg-hk">Andy Lau 劉德華</li><li class="sg-hk">Aaron Kwok 郭富城</li><li class="sg-hk">Leon Lai 黎明</li><li class="sg-hk">Leslie Cheung 張國榮</li><li class="sg-hk">Karen Mok 莫文蔚</li><li class="sg-hk">Priscilla Chan 陳慧嫻</li><li class="sg-hk">Vivian Chow 周慧敏</li><li class="sg-hk">Sammi Cheng 鄭秀文</li><li class="sg-hk">Kelly Chen 陳慧琳</li><li class="sg-hk">Hacken Lee 李克勤</li><li class="sg-hk">Andy Hui 許志安</li><li class="sg-hk">Anita Mui 梅艷芳</li><li class="sg-hk">Alan Tam 譚詠麟</li><li class="sg-hk">Sally Yeh 葉蒨文</li><li class="sg-hk">Beyond</li><li class="sg-hk">Shirley Kwan 關淑怡</li><li class="sg-hk">Cass Phang 彭羚</li><li class="sg-hk">Eason Chan 陳奕迅</li><li class="sg-hk">Leo Ku 古巨基</li><li class="sg-hk">Danny Chan 陳百強</li><li class="sg-hk">George Lam 林子祥</li><li class="sg-hk">Gigi Leung 梁詠琪</li><li class="sg-hk">Ekin Cheng 鄭伊健</li><li class="sg-hk">Jordan Chan 陳小春</li><li class="sg-hk">William So 蘇永康</li></ul>
+        </div>
+        <div class="sg-box">
+          <h3><span>Singapore and Malaysia</span><span class="sg-n">5 singers</span></h3>
+          <ul class="sg-chips"><li class="sg-sm">Eric Moo 巫啟賢</li><li class="sg-sm">Kit Chan 陳潔儀</li><li class="sg-sm">Mavis Hee 許美靜</li><li class="sg-sm">Michael Wong 光良</li><li class="sg-sm">Fish Leong 梁靜茹</li></ul>
+        </div>
+        <div class="sg-box">
+          <h3><span>Mainland China</span><span class="sg-n">1 singer</span></h3>
+          <ul class="sg-chips"><li class="sg-cn">Na Ying 那英</li></ul>
+        </div>
+        <p class="sg-note">Grouped by where each singer made their name, not where they were born, so a few are judgement calls: Faye Wong (born in Beijing) sits with Hong Kong, and CoCo Lee and Elva Hsiao with Taiwan.</p>
+      </figure>
+
       <details class="more" id="pl-90s" style="margin-top:12px">
         <summary>90s HK/Taiwan ballads: 764 songs from 77 singers, ten each (seven for Michael Wong and Little Tigers)</summary>
         <p>Made on 5 Dec 2026 from each singer&rsquo;s top tracks on TIDAL, which ranks songs by plays, and extended on 6 Dec with 62 more singers from the same era. Repeat versions (remasters, live takes, medleys) and songs credited to three or more singers were skipped, and no song title appears twice: where two singers had the same song, the original singer kept it and the other got their next song down. Because the list follows plays, a few songs are upbeat or from outside the 90s, and some titles show in pinyin or English the way TIDAL lists them. A few songs by Michael Wong, Harlem Yu and Chyi Chin, and most of Wu Bai&rsquo;s, are live recordings, because TIDAL has no studio version of them. Jody Chiang sings in Hokkien. Not here: Emil Chau 周華健 and Jonathan Lee 李宗盛, whose own albums are not on TIDAL (only songs they sing with others), the bands 無印良品 and 動力火車, which are not on TIDAL at all, and Michael Wong 光良 has only seven because his best-known songs, such as 童話, are not on TIDAL.</p>
