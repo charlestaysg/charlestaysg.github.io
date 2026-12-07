@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making Your Own Luck · Charles Tay</title>
+<meta name="description" content="Fortune is what happens to you. Luck is what you do next. Seven habits from Stanford's Tina Seelig, adapted for working life in Singapore, with a risk-profile chart and a failure resume to try.">
+<link rel="canonical" href="https://charlestaysg.com/notes/making-your-own-luck/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Making Your Own Luck · Charles Tay">
+<meta property="og:description" content="Seven habits from a Stanford teacher, adapted for working life in Singapore.">
+<meta property="og:url" content="https://charlestaysg.com/notes/making-your-own-luck/">
+<meta property="og:image" content="https://charlestaysg.com/assets/og.jpg">
+<meta name="theme-color" content="#0b4a6f">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Barlow:wght@900&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: warm, plain, practical; for ordinary working adults in Singapore
+   IDEA a harbour chart: the wind is fortune you can't choose, the sail is what you do with it
+   PICTURE a boat in the Singapore Strait, HDB blocks on the shore, gusts labelled with real-life fortune, the sail labelled with the response
+   COLOUR deep strait blue ground, white sail, signal red accent, sand for the lower bands
+   TYPE Archivo 800 for titles + Source Sans 3 for text
+   LAYOUT title across the top of the sea band, picture full width beneath; then rows of lessons with their own small drawing; phone stacks title, picture, rows */
+:root{color-scheme:light dark;--sea:#0b4a6f;--sea2:#083a58;--foam:#e9f4f8;--bg:light-dark(#ffffff,#0c1a22);--ink:light-dark(#12222c,#e6eef2);--soft:light-dark(#4a5d68,#a9bcc6);--line:light-dark(#d8e2e7,#24404f);--sand:light-dark(#f4efe6,#13242e);--red:#e0383e;--gold:#f2b134}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;text-wrap:balance}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 .7em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--sea);color:#fff;padding-bottom:0}
+.hero .lede{max-width:44em;color:#d4e7f0;font-size:18px;margin-top:14px}
+.fig{position:relative;height:clamp(300px,38vw,440px);margin-top:20px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 14px "Source Sans 3",sans-serif;paint-order:stroke;stroke-width:4px;stroke-linejoin:round}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:22px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Archivo,sans-serif;font-size:15px}
+td:first-child{color:var(--soft)}
+.lessons{display:grid;gap:0;margin-top:20px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--line);align-items:start}
+.row svg{width:96px;height:96px}
+.row .try{background:var(--sand);border-radius:10px;padding:12px 14px;font-size:16px}
+.row .try b{font-family:Archivo,sans-serif}
+.risk{background:var(--sand)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;margin-top:20px;align-items:start}
+.rfig{height:380px}
+.ctl{display:grid;gap:12px}
+.ctl label{display:grid;grid-template-columns:7em minmax(0,1fr) 2.2em;align-items:center;gap:10px;font-weight:600}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--sea)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--sea);background:transparent;color:var(--ink);cursor:pointer}
+button.on,button:hover{background:var(--sea);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.read{margin-top:14px;font-size:16px;color:var(--soft)}
+.resume{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.resume label{display:grid;gap:6px;font-weight:600}
+textarea{font:16px/1.45 "Source Sans 3",sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:92px;resize:vertical}
+.note{font-size:15px;color:var(--soft)}
+.foot{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+@media(max-width:820px){.row{grid-template-columns:72px minmax(0,1fr)}.row svg{width:72px;height:72px}.row .try{grid-column:2}.rgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.split,.resume{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:12px}.row svg{width:64px;height:64px}.row .try{grid-column:1}.ctl label{grid-template-columns:6em minmax(0,1fr) 2em}table{font-size:15px}th,td{padding:8px 6px}}
+@media(prefers-reduced-motion:reduce){.boat{animation:none!important}}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.topbar .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;font:14px "IBM Plex Mono",ui-monospace,monospace}
+.topbar a{color:var(--ink);text-decoration:none}
+.topbar a:hover{color:var(--red)}
+.topbar .me{font:900 18px Barlow,system-ui,sans-serif;letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
+.hero .back{display:inline-block;color:#d4e7f0;text-decoration:none;font-weight:600;margin-bottom:14px}
+.hero .back:hover{color:#fff}
+.hero .when{display:block;color:#a9d1e2;font-size:15px;margin-bottom:10px}
+.site-foot{border-top:1px solid var(--line);padding:24px max(5vw,16px) 44px;color:var(--soft);font-size:14px}
+.site-foot .wrap{display:grid;gap:8px}
+.site-foot a,.foot a{color:inherit}
+@media(max-width:480px){.topbar .me{flex-basis:100%}.topbar .wrap{gap:2px 14px;font-size:13px}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+</style>
+</head>
+<body>
+<!-- topbar:start -->
+<nav class="topbar" aria-label="Site">
+  <div class="wrap">
+    <a class="me" href="/">Charles Tay</a>
+    <a href="/#work">Work</a><a href="/#news">News</a><a href="/#about">About</a><a href="/#toolkit">Toolkit</a><a href="/projects/worth-watching/">Worth watching</a><a href="/#contact">Contact</a>
+    <a class="tb-ext" href="https://www.linkedin.com/in/charlestay" rel="noopener">LinkedIn ↗</a>
+  </div>
+</nav>
+<!-- topbar:end -->
+
+<section class="band hero">
+  <div class="wrap">
+    <a class="back" href="../../#contact">← Charles Tay</a>
+    <span class="when">Learning in public · <time datetime="2026-12-07">7 Dec 2026</time></span>
+    <h1>You can't choose the wind. You can set the sail.</h1>
+    <p class="lede">Stanford's Tina Seelig splits luck in two. <b>Fortune</b> is what happens to you. <b>Luck</b> is what you do next, and it comes from small habits that add up over years. Here is what that means for working life in Singapore.</p>
+    <div class="fig" id="hero"><svg id="heroSvg" role="img" aria-label="A sailboat in the Singapore Strait. Gusts of wind are labelled retrenchment, AI changes your job, and a new boss. The sail is labelled what you do next."></svg></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Every bit of fortune is followed by a choice</h2>
+    <p class="note" style="margin-top:8px">Seelig asks students to keep a "fortune and luck resume": what happened on the left, what they did about it on the right.</p>
+    <div class="split">
+      <div class="scroll"><table>
+        <thead><tr><th>Fortune (not yours to choose)</th><th>Luck (yours)</th></tr></thead>
+        <tbody id="fl"></tbody>
+      </table></div>
+      <div>
+        <h3>Not everyone starts in the same place</h3>
+        <p style="margin-top:8px">Seelig says this plainly. A 50-year-old with parents and children to support faces harder winds than a 28-year-old with savings. Habits won't make outcomes equal. They improve your odds from where you stand.</p>
+        <p>Viktor Frankl, whom she quotes: between what happens and how you respond there is a space, and in that space is your choice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Seven lessons for here</h2>
+    <div class="lessons" id="lessons"></div>
+  </div>
+</section>
+
+<section class="band risk" id="riskometer">
+  <div class="wrap">
+    <h2>Map your own risk profile</h2>
+    <p class="note" style="margin-top:8px">Seelig's Riskometer. Risk-taking is not yes or no; it has six sides. Move the sliders (0 = avoid, 10 = at ease). The shape shows where you are comfortable and where a small stretch might open doors.</p>
+    <div class="rgrid">
+      <div class="fig rfig" id="rfig"><svg id="rsvg" role="img" aria-label="Spider chart of your risk profile across six dimensions"></svg></div>
+      <div>
+        <div class="ctl" id="ctl"></div>
+        <div class="btns" id="presets"></div>
+        <p class="read" id="read"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Start a failure resume</h2>
+    <p class="note" style="margin-top:8px">Pick one thing that went wrong. Writing it down helps you bounce back faster. Nothing here is saved or sent anywhere; use Copy to keep it.</p>
+    <div class="resume">
+      <label for="f1">What happened<textarea id="f1">Applied for a team lead role and was not shortlisted.</textarea></label>
+      <label for="f2">What I did<textarea id="f2">Felt bad for a week, then asked the panel chair for five minutes of feedback.</textarea></label>
+      <label for="f3">What I learned<textarea id="f3">My application listed tasks, not results. Nobody knew about the project I led.</textarea></label>
+      <label for="f4">Next time I will<textarea id="f4">Keep a monthly note of results, and share one with my manager each quarter.</textarea></label>
+    </div>
+    <div class="btns"><button id="copy">Copy my failure resume</button><button id="clear">Clear</button></div>
+    <p class="note" id="copied" aria-live="polite" style="margin-top:8px">The four boxes start with an example.</p>
+  </div>
+</section>
+
+<section class="band foot">
+  <div class="wrap">
+    <p><b>Where this comes from.</b> Tina Seelig, <i>What I Wish I Knew About Luck</i>, as discussed in <a href="https://www.youtube.com/watch?v=9UfsMYCzwuQ" rel="noopener">her interview on The Diary of a CEO</a> (7 Dec 2026). The Singapore examples are my own adaptation, not hers.</p>
+    <p><b>Keep in mind.</b> Much of the evidence is stories from Stanford students and the speakers' own lives, who are mostly people for whom things worked out. These habits tilt the odds; they don't guarantee results. Age, caregiving and a shrinking industry still matter a great deal.</p>
+  </div>
+  <div class="wrap"><p>I use Anthropic&rsquo;s Claude every day and shaped this page with it. Not affiliated with or endorsed by Tina Seelig or The Diary of a CEO.</p></div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>Shared in a personal capacity, not on behalf of or recommended by my employer. Not professional advice. <a href="../../disclaimer/">Full disclaimer</a>.</span>
+    <span>Views are my own. No sponsorships or affiliate links.</span>
+    <span><a href="../../">Home</a> · <a href="https://www.linkedin.com/in/charlestay" rel="noopener">LinkedIn</a> · No cookies.</span>
+  </div>
+</footer>
+
+<script>
+{
+const FL=[
+ ["Your company restructures and your job goes","Update your resume that week, tell five people what you're looking for, check SCTP courses"],
+ ["AI tools take over half your daily tasks","Learn the tool first in your team, then own the judgement part nobody can automate"],
+ ["A senior person gives you their email after a talk","Write within two days with one specific question"],
+ ["A job you'd like is posted","Apply, and prepare properly for the interview"],
+ ["You get a new boss you don't click with","Ask what a good first three months looks like to them, and deliver it"]
+];
+document.getElementById('fl').innerHTML=FL.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('');
+
+const ic={
+ wind:'<circle cx="48" cy="48" r="44" fill="#0b4a6f"/><path d="M20 40h38a9 9 0 1 0-9-9M20 54h50a9 9 0 1 1-9 9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
+ dial:'<circle cx="48" cy="48" r="44" fill="#f2b134"/><path d="M48 14l9 22 23 2-17 15 5 23-20-12-20 12 5-23-17-15 23-2z" fill="none" stroke="#12222c" stroke-width="4" stroke-linejoin="round"/><path d="M48 30l4 12 13 1-10 8 3 12-10-7-10 7 3-12-10-8 13-1z" fill="#e0383e"/>',
+ ball:'<circle cx="48" cy="48" r="44" fill="#e9f4f8"/><rect x="14" y="70" width="68" height="10" rx="3" fill="#0b4a6f"/><circle cx="48" cy="34" r="14" fill="#e0383e"/><path d="M40 52q8 10 16 0" fill="none" stroke="#e0383e" stroke-width="5" stroke-linecap="round"/>',
+ mail:'<circle cx="48" cy="48" r="44" fill="#e0383e"/><rect x="20" y="30" width="56" height="38" rx="4" fill="#fff"/><path d="M22 33l26 20 26-20" fill="none" stroke="#e0383e" stroke-width="5" stroke-linejoin="round"/>',
+ seed:'<circle cx="48" cy="48" r="44" fill="#e9f4f8"/><path d="M14 74h68" stroke="#8a6a3d" stroke-width="6" stroke-linecap="round"/><path d="M48 74V40" stroke="#2f8f5b" stroke-width="5" stroke-linecap="round"/><path d="M48 50c-16 0-20-14-20-14s16-2 20 14zM48 44c14 0 18-14 18-14s-14-2-18 14z" fill="#2f8f5b"/>',
+ quilt:'<circle cx="48" cy="48" r="44" fill="#0b4a6f"/><rect x="22" y="22" width="25" height="25" fill="#f2b134"/><rect x="49" y="22" width="25" height="25" fill="#e0383e"/><rect x="22" y="49" width="25" height="25" fill="#e9f4f8"/><rect x="49" y="49" width="25" height="25" fill="#f2b134"/><path d="M22 47h52M47 22v52" stroke="#0b4a6f" stroke-width="3" stroke-dasharray="4 3"/>',
+ hand:'<circle cx="48" cy="48" r="44" fill="#f2b134"/><circle cx="48" cy="36" r="13" fill="#12222c"/><path d="M24 78c2-16 12-24 24-24s22 8 24 24z" fill="#12222c"/><path d="M36 36h24" stroke="#f2b134" stroke-width="3"/>'
+};
+const L=[
+ ["wind","Separate what happened from what you do next","A retrenchment, a reorganisation or AI changing your role is fortune. Luck is the next few weeks: updating your resume, using your SkillsFuture credit, asking an old colleague for an introduction, applying for an SCTP course.","This week","Write down one recent setback and three things you can still choose about it."],
+ ["dial","Being \"kiasi\" is a risk profile, not a personality","Many of us are careful with money but quite happy to take on a hard problem at work. Risk has six sides. Find your low ones and stretch one of them a little. You don't need to quit your job to start something.","This week","Use the Riskometer below. Pick one low dimension and one small stretch."],
+ ["ball","Make rock bottom less scary","Exam culture teaches us that failing is the end. Seelig asks: when you hit bottom, what is it made of? Lava and black holes stop people trying. Rubber lets you bounce. A failure resume helps turn shame into something useful.","This week","Fill in the failure resume further down this page."],
+ ["mail","Follow through, because most people don't","After a talk, roadshow or networking session, almost nobody writes to the speaker. In a \"don't disturb the boss\" culture, a short and specific follow-up stands out even more. Know what you want, read up first, and ask for five minutes, not \"coffee to pick your brain\".","Next event","Get one contact, then write within 48 hours with one clear question."],
+ ["seed","Small courtesies get remembered","Singapore is small. The colleague you helped, the supplier you treated well, the junior you were patient with may come back years later as an interviewer, a client or a reference you never hear about. A short thank-you note is rare here, so it gets noticed.","This month","Send one thank-you to someone who helped your career, however long ago."],
+ ["quilt","Work with what you have","Puzzle builders stop when a piece is missing. Quilt makers stitch together what is already there: your alumni group, a CCA or NS friend, a skill from a side job, the neighbour downstairs who runs a business.","This month","List five people and three skills you already have. Which two could you combine?"],
+ ["hand","Ask what your job is really for","As AI takes over routine tasks, ask what the human part of your role is: trust, judgement, knowing the customer, calming a tense meeting. That is the part to grow.","This quarter","Ask two customers or colleagues what they would miss if you were not there."]
+];
+document.getElementById('lessons').innerHTML=L.map(l=>`<div class="row"><svg viewBox="0 0 96 96" aria-hidden="true">${ic[l[0]]}</svg><div><h3>${l[1]}</h3><p style="margin-top:8px">${l[2]}</p></div><div class="try"><b>${l[3]}:</b> ${l[4]}</div></div>`).join('');
+
+/* hero scene */
+const hs=document.getElementById('heroSvg');
+const drawHero=()=>{
+ const W=hs.clientWidth,H=hs.clientHeight;if(!W)return;
+ const sea=H*0.62,narrow=W<560;
+ let s=7,r=()=>(s=s*16807%2147483647)/2147483647;
+ let blocks='';let x=-10;
+ while(x<W){const w=24+r()*30,h=40+r()*70;blocks+=`<rect x="${x}" y="${sea-h}" width="${w}" height="${h}" fill="#0a3550"/>`;for(let yy=sea-h+8;yy<sea-6;yy+=10)for(let xx=x+5;xx<x+w-5;xx+=8)if(r()>.45)blocks+=`<rect x="${xx}" y="${yy}" width="3" height="4" fill="#f2b134" opacity=".55"/>`;x+=w+4+r()*10}
+ let waves='';for(let i=0;i<6;i++){const y=sea+18+i*((H-sea)/6);waves+=`<path d="M0 ${y} ${Array.from({length:Math.ceil(W/40)+1},(_,k)=>`Q${k*40+20} ${y-5} ${k*40+40} ${y}`).join(' ')}" fill="none" stroke="#ffffff" stroke-opacity="${.08+i*.03}" stroke-width="2"/>`}
+ const bx=narrow?W*0.62:W*0.64,by=sea+(H-sea)*0.45,sc=narrow?0.8:1.15;
+ const gusts=narrow?[["Retrenchment",.30],["AI changes your job",.50],["New boss",.70]]:[["Retrenchment",.24],["AI changes your job",.44],["A new boss",.64]];
+ let g='';gusts.forEach(([t,f],i)=>{const y=H*f*0.82,x0=narrow?8:W*0.04,x1=bx-(narrow?70:110)*sc-10;g+=`<path d="M${x0} ${y} C ${x0+(x1-x0)*.4} ${y-14}, ${x0+(x1-x0)*.7} ${y+14}, ${x1} ${y}" fill="none" stroke="#e9f4f8" stroke-width="3" stroke-dasharray="10 8" opacity=".85"/><path d="M${x1-10} ${y-7} L${x1} ${y} L${x1-10} ${y+7}" fill="none" stroke="#e9f4f8" stroke-width="3"/><text x="${x0}" y="${y-12}" fill="#fff" stroke="#0b4a6f">${t}</text>`});
+ const boat=`<g class="boat" style="animation:bob 4s ease-in-out infinite"><g transform="translate(${bx} ${by}) scale(${sc})">
+ <ellipse cx="0" cy="30" rx="120" ry="10" fill="#062c44" opacity=".6"/>
+ <path d="M-110 0 L110 0 L80 32 L-86 32 Z" fill="#e0383e"/><path d="M-110 0 L110 0 L104 8 L-104 8 Z" fill="#ff6a6e"/>
+ <rect x="-3" y="-190" width="6" height="190" fill="#e9f4f8"/>
+ <path d="M6 -182 C 70 -130, 96 -60, 96 -10 L6 -10 Z" fill="#ffffff"/><path d="M6 -182 C 40 -120, 50 -60, 46 -10 L6 -10 Z" fill="#d7e8ef"/>
+ <path d="M-6 -150 L-80 -14 L-6 -14 Z" fill="#e9f4f8"/>
+ </g></g>`;
+ const lab=narrow?{x:bx-40,y:by-210*sc,a:'end'}:{x:bx+110*sc+16,y:by-120*sc,a:'start'};
+ const labTxt=narrow?`<text x="${W-12}" y="${by-205*sc}" text-anchor="end" fill="#f2b134" stroke="#0b4a6f" style="font-size:16px;font-weight:700">The sail: what you do next</text>`:`<text x="${lab.x}" y="${lab.y}" fill="#f2b134" stroke="#0b4a6f" style="font-size:17px;font-weight:700">The sail:</text><text x="${lab.x}" y="${lab.y+22}" fill="#fff" stroke="#0b4a6f">what you do next</text><path d="M${lab.x-6} ${lab.y+6} L${bx+80*sc} ${by-80*sc}" stroke="#f2b134" stroke-width="2"/>`;
+ hs.innerHTML=`<rect width="${W}" height="${H}" fill="#0b4a6f"/>${blocks}<rect y="${sea}" width="${W}" height="${H-sea}" fill="#083a58"/>${waves}${g}${boat}${labTxt}
+ <text x="${narrow?8:W*0.04}" y="${H*0.08}" fill="#a9d1e2" stroke="#0b4a6f" style="font-size:13px">The wind: fortune you don't choose</text>`;
+};
+const heroRO=new ResizeObserver(drawHero);heroRO.observe(hs);
+
+/* riskometer */
+const D=[["Social","Speaking up in a big meeting"],["Emotional","Telling someone how you feel"],["Financial","Putting money into a new venture"],["Physical","A marathon, a tall ladder"],["Intellectual","Sticking with a hard problem"],["Political","Disagreeing with someone senior"]];
+const P={"Example: careful saver":[5,4,2,4,7,2],"Tina Seelig (as she describes herself)":[9,8,2,1,9,5],"All middle":[5,5,5,5,5,5]};
+let v=P["Example: careful saver"].slice();
+const ctl=document.getElementById('ctl');
+ctl.innerHTML=D.map((d,i)=>`<label for="r${i}" title="${d[1]}">${d[0]}<input id="r${i}" type="range" min="0" max="10" step="1" value="${v[i]}" aria-describedby="h${i}"><output id="o${i}">${v[i]}</output></label><span id="h${i}" class="note" style="margin:-10px 0 0 7.6em">${d[1]}</span>`).join('');
+const pr=document.getElementById('presets');
+pr.innerHTML=Object.keys(P).map((k,i)=>`<button data-k="${k}" class="${i===0?'on':''}">${k}</button>`).join('');
+const rs=document.getElementById('rsvg');
+const drawR=()=>{
+ const W=rs.clientWidth,H=rs.clientHeight;if(!W)return;
+ const cx=W/2,cy=H/2,R=Math.max(60,Math.min(W/2-112,H/2-40));
+ const pt=(i,val)=>{const a=-Math.PI/2+i*Math.PI/3;return[cx+Math.cos(a)*R*val/10,cy+Math.sin(a)*R*val/10]};
+ let grid='';[2,4,6,8,10].forEach(k=>{grid+=`<polygon points="${D.map((_,i)=>pt(i,k).join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="1"/>`});
+ D.forEach((_,i)=>{const[x,y]=pt(i,10);grid+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`});
+ const poly=v.map((x,i)=>pt(i,x).join(',')).join(' ');
+ const labels=D.map((d,i)=>{const[x,y]=pt(i,11.3);const a=Math.abs(x-cx)<4?'middle':(x>cx?'start':'end');return`<text x="${x}" y="${y+5}" text-anchor="${a}" fill="var(--ink)" stroke="var(--sand)" style="font-size:14px;font-weight:600;paint-order:stroke;stroke-width:4px">${d[0]} ${v[i]}</text>`}).join('');
+ const dots=v.map((x,i)=>{const[a,b]=pt(i,x);return`<circle cx="${a}" cy="${b}" r="5" fill="#e0383e"/>`}).join('');
+ rs.innerHTML=`${grid}<polygon points="${poly}" fill="#0b4a6f" fill-opacity=".28" stroke="#0b4a6f" stroke-width="3" stroke-linejoin="round"/>${dots}${labels}`;
+};
+const readOut=()=>{
+ const lo=D.map((d,i)=>[d[0],v[i]]).sort((a,b)=>a[1]-b[1]);const hi=lo[lo.length-1];
+ document.getElementById('read').textContent=`Most at ease with ${hi[0].toLowerCase()} risk (${hi[1]}). Least at ease with ${lo[0][0].toLowerCase()} (${lo[0][1]}) and ${lo[1][0].toLowerCase()} (${lo[1][1]}). Seelig's advice: stretch one low side a little, or team up with someone who is strong where you are not.`;
+};
+const rRO=new ResizeObserver(drawR);rRO.observe(rs);
+ctl.addEventListener('input',e=>{const i=+e.target.id.slice(1);v[i]=+e.target.value;document.getElementById('o'+i).textContent=v[i];pr.querySelectorAll('button').forEach(b=>b.classList.remove('on'));drawR();readOut()});
+pr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;v=P[b.dataset.k].slice();v.forEach((x,i)=>{document.getElementById('r'+i).value=x;document.getElementById('o'+i).textContent=x});pr.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawR();readOut()});
+readOut();
+
+/* failure resume */
+const ids=['f1','f2','f3','f4'],heads=['What happened','What I did','What I learned','Next time I will'];
+const msg=document.getElementById('copied');
+document.getElementById('copy').addEventListener('click',async()=>{
+ const t='My failure resume\n\n'+ids.map((id,i)=>heads[i]+':\n'+document.getElementById(id).value.trim()).join('\n\n');
+ try{await navigator.clipboard.writeText(t);msg.textContent='Copied. Paste it into your notes.'}catch(e){msg.textContent='Copy was blocked here. Select the text in the boxes and copy it by hand.'}
+});
+document.getElementById('clear').addEventListener('click',()=>{ids.forEach(id=>document.getElementById(id).value='');msg.textContent='Cleared.';document.getElementById('f1').focus()});
+}
+</script>
+</body>
+</html>
